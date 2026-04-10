@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Support Summit Hackathon</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0c14;--card:#181825;--card2:#1e1e2e;--term:#0e0e18;--bdr:#2a2a3d;--acc:#6c5ce7;--acc2:#a29bfe;--pink:#fd79a8;--gold:#fdcb6e;--green:#00b894;--orange:#e17055;--tx:#eeeef5;--tx2:#8888a0;--tx3:#55556a;--grad:linear-gradient(135deg,#6c5ce7 0%,#a29bfe 40%,#fd79a8 100%);--gcta:linear-gradient(135deg,#e17055 0%,#fd79a8 50%,#fdcb6e 100%)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:'Outfit',sans-serif;line-height:1.6;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:1}
+.w{max-width:880px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
+nav{position:fixed;top:0;left:0;right:0;background:rgba(12,12,20,.88);backdrop-filter:blur(24px);border-bottom:1px solid var(--bdr);z-index:100;padding:14px 0}
+nav .w{display:flex;justify-content:space-between;align-items:center}
+.nb{display:flex;align-items:center;gap:12px}
+.nb svg{width:28px;height:28px}
+.nb span{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:500;color:var(--tx2);letter-spacing:.5px}
+.nl{display:flex;gap:4px}
+.nl a{color:var(--tx2);text-decoration:none;font-size:13px;font-weight:500;padding:6px 14px;border-radius:6px;transition:.2s;cursor:pointer}
+.nl a:hover{color:var(--tx);background:var(--card)}
+.hero{padding:150px 0 72px;text-align:center;position:relative}
+.hero::before{content:'';position:absolute;top:60px;left:50%;transform:translateX(-50%);width:700px;height:700px;background:radial-gradient(circle,rgba(108,92,231,.1) 0%,transparent 65%);pointer-events:none}
+.badge{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;color:var(--acc2);background:rgba(108,92,231,.1);border:1px solid rgba(108,92,231,.22);padding:5px 14px;border-radius:100px;margin-bottom:28px;letter-spacing:1.5px;text-transform:uppercase;animation:fu .5s ease both .1s}
+.hero h1{font-size:clamp(44px,7.5vw,76px);font-weight:900;line-height:1.05;margin-bottom:20px;letter-spacing:-2px;animation:fu .5s ease both .2s}
+.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hsub{font-size:17px;color:var(--tx2);max-width:480px;margin:0 auto 36px;font-weight:300;line-height:1.7;animation:fu .5s ease both .3s}
+.hst{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;animation:fu .5s ease both .4s}
+.st .v{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;color:var(--acc2)}
+.st .l{font-size:11px;color:var(--tx3);text-transform:uppercase;letter-spacing:1px;margin-top:2px}
+section{padding:72px 0}
+.div{height:1px;background:linear-gradient(90deg,transparent,var(--bdr),transparent)}
+.sl{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;color:var(--acc);text-transform:uppercase;letter-spacing:2px;margin-bottom:10px}
+.st2{font-size:34px;font-weight:800;letter-spacing:-1px;margin-bottom:10px}
+.sd{font-size:15px;color:var(--tx2);font-weight:300;max-width:560px;margin-bottom:40px}
+.sc{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;padding:48px 0;border-bottom:1px solid rgba(42,42,61,.5)}
+.sc:last-child{border-bottom:none}
+.sc1{padding:48px 0;border-bottom:1px solid rgba(42,42,61,.5);max-width:680px}
+.sc1:last-child{border-bottom:none}
+.slab{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;color:var(--pink);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:12px}
+.sc h3,.sc1 h3{font-size:28px;font-weight:800;letter-spacing:-.5px;margin-bottom:12px;line-height:1.15;font-family:'JetBrains Mono',monospace}
+.si{font-size:15px;color:var(--tx2);font-weight:300;margin-bottom:20px;line-height:1.6}
+.cb{background:var(--term);border:1px solid var(--bdr);border-radius:10px;overflow:hidden;margin-bottom:16px}
+.ch{display:flex;justify-content:space-between;align-items:center;padding:8px 14px;border-bottom:1px solid var(--bdr);background:rgba(255,255,255,.02)}
+.ch span{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--tx3)}
+.cp{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--tx2);background:0;border:1px solid var(--bdr);padding:3px 10px;border-radius:4px;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:5px}
+.cp:hover{color:var(--tx);border-color:var(--acc)}
+.cp.ok{color:var(--green);border-color:var(--green)}
+.cbd{padding:14px 16px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--green);line-height:1.5;overflow-x:auto;white-space:nowrap}
+.cbd .pr{color:var(--tx3);user-select:none}
+.nx{list-style:none;counter-reset:n}
+.nx li{counter-increment:n;display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--tx2);font-weight:300;margin-bottom:12px;line-height:1.5}
+.nx li::before{content:counter(n);flex-shrink:0;width:22px;height:22px;border-radius:6px;background:rgba(108,92,231,.15);color:var(--acc2);font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.tm{background:var(--term);border:1px solid var(--bdr);border-radius:12px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.3)}
+.tb{display:flex;align-items:center;gap:6px;padding:10px 14px;background:rgba(255,255,255,.03);border-bottom:1px solid var(--bdr)}
+.td{width:10px;height:10px;border-radius:50%}.td.r{background:#ff5f57}.td.y{background:#febc2e}.td.g{background:#28c840}
+.tt{flex:1;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--tx3)}
+.tp{padding:16px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.7;color:var(--tx2);min-height:200px;overflow-x:auto}
+.tg{color:var(--green)}.ty{color:var(--gold)}.tv{color:var(--acc2)}.tk{color:var(--pink)}.tm2{color:var(--tx3)}.tb2{font-weight:700}
+.tks{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tk2{padding:28px;background:var(--card);border:1px solid var(--bdr);border-radius:14px;transition:.25s}
+.tk2:hover{border-color:rgba(108,92,231,.3)}
+.tk2 .ic{font-size:28px;margin-bottom:14px}
+.tk2 h4{font-size:18px;font-weight:700;margin-bottom:6px}
+.tk2 p{font-size:13px;color:var(--tx2);font-weight:300;line-height:1.6}
+.fw{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--pink);text-transform:uppercase;letter-spacing:1px;margin-top:14px}
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ru{padding:22px;background:var(--card);border:1px solid var(--bdr);border-radius:12px}
+.ru .ic{font-size:22px;margin-bottom:10px}
+.ru h4{font-size:14px;font-weight:600;margin-bottom:5px}
+.ru p{font-size:13px;color:var(--tx2);font-weight:300;line-height:1.5}
+.ru a{color:var(--acc2);text-decoration:none;border-bottom:1px solid rgba(162,155,254,.3);transition:.2s}
+.ru a:hover{border-color:var(--acc2)}
+.rw{background:var(--card);border:1px solid var(--bdr);border-radius:14px;overflow:hidden}
+.rt{width:100%;border-collapse:collapse}
+.rt th{text-align:left;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;color:var(--tx3);text-transform:uppercase;letter-spacing:1.5px;padding:14px 20px;border-bottom:1px solid var(--bdr)}
+.rt td{padding:18px 20px;border-bottom:1px solid rgba(42,42,61,.4);vertical-align:top}
+.rt tr:last-child td{border-bottom:none}
+.cn{font-weight:600;font-size:15px;margin-bottom:3px}
+.cdd{font-size:13px;color:var(--tx2);font-weight:300}
+.pt{font-family:'JetBrains Mono',monospace;font-size:20px;font-weight:700;color:var(--acc2);text-align:right}
+.pt span{font-size:11px;color:var(--tx3);font-weight:400}
+.rtot{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;background:rgba(108,92,231,.07);border:1px solid rgba(108,92,231,.18);border-radius:12px;margin-top:14px}
+.rtot .rl{font-weight:600;font-size:15px}
+.rtot .rv{font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;color:var(--acc)}
+.pz{display:flex;flex-direction:column;gap:14px}
+.pzc{display:flex;align-items:center;gap:22px;padding:24px;background:var(--card);border:1px solid var(--bdr);border-radius:12px;transition:.25s}
+.pzc:hover{border-color:rgba(108,92,231,.3)}
+.pzc.go{border-left:3px solid var(--gold)}.pzc.si{border-left:3px solid var(--acc2)}.pzc.pk{border-left:3px solid var(--pink)}
+.pzc .em{font-size:32px;flex-shrink:0}
+.pzc h4{font-size:17px;font-weight:700;margin-bottom:3px}
+.pzc .ds{font-size:13px;color:var(--tx2);font-weight:300}
+.pzc .rw2{margin-left:auto;text-align:right;flex-shrink:0}
+.pzc .am{font-family:'JetBrains Mono',monospace;font-size:17px;font-weight:700;color:var(--gold)}
+.pzc .rty{font-size:10px;color:var(--tx3);text-transform:uppercase;letter-spacing:1px}
+.tl{position:relative}
+.tl::before{content:'';position:absolute;left:19px;top:24px;bottom:24px;width:2px;background:linear-gradient(180deg,var(--acc),var(--pink));opacity:.25}
+.ti{display:flex;align-items:flex-start;gap:18px;padding:18px 0}
+.tdo{flex-shrink:0;width:40px;height:40px;border-radius:50%;background:var(--card);border:2px solid var(--acc);display:flex;align-items:center;justify-content:center;font-size:16px;position:relative;z-index:2}
+.tc{padding-top:4px}
+.ttm{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--acc2);margin-bottom:3px}
+.tc h4{font-size:15px;font-weight:600;margin-bottom:3px}
+.tc p{font-size:13px;color:var(--tx2);font-weight:300}
+footer{padding:56px 0;text-align:center;border-top:1px solid var(--bdr);margin-top:40px}
+footer .fb{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--tx2);margin-bottom:6px}
+footer p{font-size:12px;color:var(--tx3);font-weight:300}
+.code{font-family:'JetBrains Mono',monospace;font-size:12px;background:rgba(108,92,231,.1);color:var(--acc2);padding:2px 6px;border-radius:3px}
+.note-box{background:rgba(108,92,231,.06);border:1px solid rgba(108,92,231,.18);border-radius:10px;padding:16px 20px;margin-top:24px;font-size:13px;color:var(--tx2);font-weight:300;line-height:1.6}
+.note-box strong{color:var(--tx);font-weight:500}
+.note-box a{color:var(--acc2);text-decoration:none;border-bottom:1px solid rgba(162,155,254,.3);transition:.2s}
+.note-box a:hover{border-color:var(--acc2)}
+.warn-box{background:rgba(253,203,110,.06);border:1px solid rgba(253,203,110,.2);border-radius:10px;padding:16px 20px;margin-top:16px;font-size:13px;color:var(--tx2);font-weight:300;line-height:1.6}
+.warn-box strong{color:var(--gold);font-weight:500}
+@keyframes fu{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){.sc{grid-template-columns:1fr}.tks,.rg{grid-template-columns:1fr}.pzc{flex-direction:column;text-align:center;gap:10px}.pzc .rw2{margin-left:0;text-align:center}.nl{display:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="w"><div class="nb">
+<svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M79 72a7.3 7.3 0 0 0 0-7.5L46.4 8A7.2 7.2 0 0 0 40 4.4 7.3 7.3 0 0 0 33.6 8L23.1 26.3l2.6 1.6a51.4 51.4 0 0 1 18.9 18.9 50.4 50.4 0 0 1 6.8 22.7H44a44.3 44.3 0 0 0-5.8-19A43.8 43.8 0 0 0 22 34.2l-2.7-1.5-9.8 17 2.6 1.6a24.9 24.9 0 0 1 12.1 18.2h-17a1.2 1.2 0 0 1-1-.6 1.2 1.2 0 0 1 0-1.3l4.8-8a17.7 17.7 0 0 0-5.4-3.2L1 64.6A7.3 7.3 0 0 0 1 72a7.3 7.3 0 0 0 6.4 3.7h23.2v-3.2a31.3 31.3 0 0 0-4-15.3 31.3 31.3 0 0 0-8.7-9.6l3.7-6.4a38 38 0 0 1 11.3 12.3 38.1 38.1 0 0 1 5.1 19v3h19.7v-3a57.5 57.5 0 0 0-7.8-28.8A57.5 57.5 0 0 0 31.5 24l7.5-13a1.2 1.2 0 0 1 1-.6 1.2 1.2 0 0 1 1 .6l32.7 56.5a1.2 1.2 0 0 1 0 1.2 1.1 1.1 0 0 1-1 .6H65v6.2h7.7a7.1 7.1 0 0 0 6.3-3.7z" fill="white"/></svg>
+<span>Support Summit 2026</span></div>
+<div class="nl"><a onclick="go('setup')">Setup</a><a onclick="go('rules')">Rules</a><a onclick="go('rubric')">Rubric</a><a onclick="go('prizes')">Prizes</a><a onclick="go('schedule')">Schedule</a></div>
+</div></nav>
+
+<section class="hero"><div class="w">
+<div class="badge">Support Summit &middot; April 2026</div>
+<h1>Support Summit<br><em>Hackathon</em></h1>
+<p class="hsub">Build something useful with Claude. Two hours to build, five minutes to demo. Make support better, faster, or more fun.</p>
+<div class="hst">
+<div class="st"><div class="v">2 hrs</div><div class="l">Build Time</div></div>
+<div class="st"><div class="v">5 min</div><div class="l">Demo</div></div>
+<div class="st"><div class="v">Thu</div><div class="l">Demo Day</div></div>
+</div></div></section>
+
+<div class="div"></div>
+
+<section id="setup"><div class="w">
+<div class="sl">01 &mdash; Get Ready</div>
+<div class="st2">Setup</div>
+<p class="sd">Two tracks based on your comfort level. Everyone starts with Step 1. Claude Code folks, continue through Steps 2–4.</p>
+
+<div class="tks" style="margin-bottom:48px">
+<div class="tk2"><div class="ic">💬</div><h4>Claude UI Track</h4><p>Use Claude through the browser at claude.ai. No installs needed. Upload files, build prompts, generate content — all from your browser. Claude can render visuals directly in chat.</p><div class="fw">For everyone &middot; Step 1 only</div></div>
+<div class="tk2"><div class="ic">⌨️</div><h4>Claude Code Track</h4><p>Use Claude from your terminal. Build scripts, automate workflows, create tools. Open any generated files in your browser to preview them.</p><div class="fw">Technical folks &middot; Steps 1–4</div></div>
+</div>
+
+<!-- STEP 1 — Okta SSO -->
+<div class="sc1">
+<div class="slab">// Step 1</div>
+<h3>Log into Claude</h3>
+<p class="si">Claude is provisioned through Sentry's Okta. Here's how to get in:</p>
+<ol class="nx">
+<li>Go to your <strong>Okta dashboard</strong> at <a href="https://sentry-access.okta.com/app/UserHome" style="color:var(--acc2);text-decoration:none;border-bottom:1px solid rgba(162,155,254,.3)">sentry-access.okta.com</a></li>
+<li>Find and click the <strong>Claude</strong> app</li>
+<li>Seeing a "Not found" error? That just means you were logged into Claude with another account. Refresh the page and you're in.</li>
+</ol>
+<p class="si" style="margin-top:16px;margin-bottom:0">That's all you need for the <strong>Claude UI track</strong>. You're ready to build.</p>
+<div class="note-box">
+<strong>📋 Sentry AI Policy:</strong> Make sure you're familiar with Sentry's approved AI tools and usage guidelines before the hackathon. <a href="https://www.notion.so/sentry/Sentry-AI-Usage-Policy-16f8b10e4b5d801d862ce27b0951333b">Read the AI Usage Policy →</a>
+</div>
+</div>
+
+<!-- STEP 2 — Node.js -->
+<div class="sc">
+<div>
+<div class="slab">// Step 2 <span style="color:var(--acc2)">&middot; Claude Code Track</span></div>
+<h3>Install Node.js</h3>
+<p class="si">Claude Code needs Node.js 18 or higher. Already have it? Run <span class="code">node --version</span> to check — if it says v18+ you can skip to Step 3.</p>
+<p style="font-size:13px;color:var(--tx3);margin-bottom:8px">Copy and paste into your terminal:</p>
+<div class="cb"><div class="ch"><span>Terminal</span><button class="cp" onclick="cc(this,'brew install node')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Click to copy</button></div><div class="cbd"><span class="pr">$ </span>brew install node</div></div>
+<ol class="nx">
+<li>Don't have Homebrew? Run this first:<br><span class="code" style="display:inline-block;margin-top:4px;font-size:11px;word-break:break-all">/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</span></li>
+<li>Wait for install to finish</li>
+<li>Verify: <span class="code">node --version</span></li>
+</ol>
+</div>
+<div class="tm"><div class="tb"><div class="td r"></div><div class="td y"></div><div class="td g"></div><span class="tt">Terminal</span></div>
+<div class="tp">
+<span class="tv">user@mac</span> <span class="tm2">~ %</span> brew install node<br><br>
+<span class="ty">==> Downloading...</span><br>
+<span class="tm2">##############################</span> 100.0%<br><br>
+<span class="tg">==> Installing node</span><br>
+<span class="tm2">==> Pouring node--22.x.arm64.tar.gz</span><br><br>
+<span class="tg">✓</span> <span class="tb2">node installed successfully!</span><br><br>
+<span class="tv">user@mac</span> <span class="tm2">~ %</span> node --version<br>
+v22.14.0
+</div></div>
+</div>
+
+<!-- STEP 3 — Install Claude Code -->
+<div class="sc1">
+<div class="slab">// Step 3 <span style="color:var(--acc2)">&middot; Claude Code Track</span></div>
+<h3>Install Claude Code</h3>
+<p class="si">One command to install:</p>
+<div class="cb"><div class="ch"><span>Terminal</span><button class="cp" onclick="cc(this,'npm install -g @anthropic-ai/claude-code')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Click to copy</button></div><div class="cbd"><span class="pr">$ </span>npm install -g @anthropic-ai/claude-code</div></div>
+
+<div class="warn-box" style="margin-top:0;margin-bottom:20px">
+<strong>⚠️ Getting a permissions error (EACCES)?</strong> This is common. Run this first, then try the install command again:<br>
+<span class="code" style="display:inline-block;margin-top:8px">sudo chown -R $(whoami) ~/.npm</span><br>
+<span style="font-size:12px;color:var(--tx3);margin-top:4px;display:inline-block">It will ask for your Mac password. Type it (it won't show characters) and press Enter.</span>
+</div>
+
+<p class="si">Once the install finishes, verify it worked:</p>
+<div class="cb"><div class="ch"><span>Terminal</span><button class="cp" onclick="cc(this,'claude --version')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Click to copy</button></div><div class="cbd"><span class="pr">$ </span>claude --version</div></div>
+<p style="font-size:13px;color:var(--tx2);margin-bottom:0">If you see a version number, skip ahead to <strong>Step 4</strong>. If you get <span class="code">command not found: claude</span>, keep reading.</p>
+
+<div class="warn-box" style="margin-top:20px;margin-bottom:0">
+<strong>⚠️ Getting "command not found: claude"?</strong> Your terminal doesn't know where it was installed. Two quick steps to fix it:<br><br>
+<strong style="color:var(--tx)">A.</strong> Find where Claude was installed:<br>
+<span class="code" style="display:inline-block;margin:8px 0">ls /opt/homebrew/Cellar/node/*/bin/claude</span><br>
+<span style="font-size:12px;color:var(--tx3)">You'll see something like <span class="code">/opt/homebrew/Cellar/node/25.9.0_1/bin/claude</span></span><br><br>
+<strong style="color:var(--tx)">B.</strong> Add that folder to your PATH (replace the version number with yours):<br>
+<span class="code" style="display:inline-block;margin:8px 0;word-break:break-all">echo 'export PATH="/opt/homebrew/Cellar/node/25.9.0_1/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc</span><br>
+<span style="font-size:12px;color:var(--tx3)">You may see a <span class="code">compdef</span> warning — ignore it, it's unrelated.</span><br><br>
+Now run <span class="code">claude --version</span> again. If you see a version number, you're good.
+</div>
+</div>
+
+<!-- STEP 4 — Launch Claude Code -->
+<div class="sc1">
+<div class="slab">// Step 4 <span style="color:var(--acc2)">&middot; Claude Code Track</span></div>
+<h3>Launch Claude Code</h3>
+<p class="si">Claude Code reads and edits files in whatever folder you launch it from. Create a project folder and start it there:</p>
+<div class="cb"><div class="ch"><span>Terminal</span><button class="cp" onclick="cc(this,'mkdir ~/Desktop/hackathon && cd ~/Desktop/hackathon && claude')"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Click to copy</button></div><div class="cbd"><span class="pr">$ </span>mkdir ~/Desktop/hackathon && cd ~/Desktop/hackathon && claude</div></div>
+<p class="si">Claude Code will walk you through a few prompts:</p>
+<ol class="nx">
+<li>Select login method → choose <strong>Option 1: "Claude account with subscription"</strong></li>
+<li>A browser window opens → sign in with your <strong>Sentry SSO</strong> (same account from Step 1)</li>
+<li>Input preferences → go with the <strong>recommended</strong> option</li>
+<li>Trust this folder → select <strong>"Yes, I trust this folder"</strong></li>
+<li>You're in. Start building.</li>
+</ol>
+</div>
+
+</div></section>
+
+<div class="div"></div>
+
+<section id="rules"><div class="w">
+<div class="sl">02 &mdash; How It Works</div>
+<div class="st2">Rules</div>
+<p class="sd">Keep it simple. Keep it useful. Keep it to two hours.</p>
+<div class="rg">
+<div class="ru"><div class="ic">⏱️</div><h4>2 hours max</h4><p>If you're spending more, you're overdoing it. Scope small, build something that works.</p></div>
+<div class="ru"><div class="ic">🎤</div><h4>5-minute demo</h4><p>Show what you built, explain why, demo it live on Thursday. Keep it tight.</p></div>
+<div class="ru"><div class="ic">🤖</div><h4>Built with Claude</h4><p>Claude should be central — either as the builder (Code) or the tool you're prompting (UI).</p></div>
+<div class="ru"><div class="ic">🎯</div><h4>Bias toward work</h4><p>Creative projects welcome, but solving a real support problem will score higher.</p></div>
+<div class="ru"><div class="ic">🧑‍🤝‍🧑</div><h4>Solo or pair</h4><p>Work alone or team up. Either way, one demo per project.</p></div>
+<div class="ru"><div class="ic">📋</div><h4>Follow AI policy</h4><p>Use only <a href="https://www.notion.so/sentry/Sentry-AI-Usage-Policy-16f8b10e4b5d801d862ce27b0951333b">approved tools</a> per Sentry's AI Usage Policy. No customer data.</p></div>
+</div></div></section>
+
+<div class="div"></div>
+
+<section id="rubric"><div class="w">
+<div class="sl">03 &mdash; Scoring</div>
+<div class="st2">Rubric</div>
+<p class="sd">Judged by Ohad and Athena. Here's exactly how they'll score.</p>
+<div class="rw"><table class="rt"><thead><tr><th>Criteria</th><th style="text-align:right">Points</th></tr></thead><tbody>
+<tr><td><div class="cn">Usefulness</div><div class="cdd">Does it solve a real problem? Would you or the team actually use this?</div></td><td><div class="pt">30 <span>/ 100</span></div></td></tr>
+<tr><td><div class="cn">Creativity</div><div class="cdd">Is the idea original? Did they approach the problem in a surprising way?</div></td><td><div class="pt">25 <span>/ 100</span></div></td></tr>
+<tr><td><div class="cn">Demo Quality</div><div class="cdd">Was the demo clear, well-paced, and engaging? Did it land within 5 minutes?</div></td><td><div class="pt">20 <span>/ 100</span></div></td></tr>
+<tr><td><div class="cn">Clever Use of Claude</div><div class="cdd">Good prompting, creative use of features, pushed Claude in a smart way?</div></td><td><div class="pt">15 <span>/ 100</span></div></td></tr>
+<tr><td><div class="cn">Polish</div><div class="cdd">Does it feel finished? Clean output, handles edge cases, looks put-together?</div></td><td><div class="pt">10 <span>/ 100</span></div></td></tr>
+</tbody></table></div>
+<div class="rtot"><div class="rl">Total</div><div class="rv">100</div></div>
+</div></section>
+
+<div class="div"></div>
+
+<section id="prizes"><div class="w">
+<div class="sl">04 &mdash; Rewards</div>
+<div class="st2">Prizes</div>
+<p class="sd">Three categories. All locations, one pool. Amazon gift cards — use them however you want.</p>
+<div class="pz">
+<div class="pzc go"><div class="em">🏆</div><div><h4>Best Overall</h4><div class="ds">Highest total score. The one that makes the judges say "we need this."</div></div><div class="rw2"><div class="am">$25</div><div class="rty">Amazon Gift Card</div></div></div>
+<div class="pzc si"><div class="em">🧠</div><div><h4>Most Useful</h4><div class="ds">The project the team would actually adopt tomorrow.</div></div><div class="rw2"><div class="am">$25</div><div class="rty">Amazon Gift Card</div></div></div>
+<div class="pzc pk"><div class="em">✨</div><div><h4>Most Creative</h4><div class="ds">Unexpected, original, made people rethink what's possible.</div></div><div class="rw2"><div class="am">$25</div><div class="rty">Amazon Gift Card</div></div></div>
+</div></div></section>
+
+<div class="div"></div>
+
+<section id="schedule"><div class="w">
+<div class="sl">05 &mdash; Timeline</div>
+<div class="st2">Schedule</div>
+<p class="sd">Wednesday build, Thursday demo.</p>
+<div class="tl">
+<div class="ti"><div class="tdo">📋</div><div class="tc"><div class="ttm">Wednesday</div><h4>Kickoff &amp; Setup</h4><p>Quick intro, rules, make sure everyone's tools are working. Then the clock starts.</p></div></div>
+<div class="ti"><div class="tdo">🔨</div><div class="tc"><div class="ttm">Wednesday &middot; 2 hours</div><h4>Build Time</h4><p>Heads down. Ask questions if you're stuck — it's a hackathon, not a test.</p></div></div>
+<div class="ti"><div class="tdo">🎤</div><div class="tc"><div class="ttm">Thursday</div><h4>Demo Day</h4><p>5 minutes per project. Show what you built, explain why, demo it live. Ohad and Athena judge.</p></div></div>
+<div class="ti"><div class="tdo">🏆</div><div class="tc"><div class="ttm">Thursday</div><h4>Winners Announced</h4><p>Scores tallied, winners announced, prizes handed out.</p></div></div>
+</div></div></section>
+
+<footer><div class="w"><div class="fb">Sentry Support Summit 2026</div><p>Built with Claude, obviously.</p></div></footer>
+
+<script>
+function go(id){var e=document.getElementById(id);if(!e)return;var n=document.querySelector('nav').offsetHeight;var t=e.getBoundingClientRect().top+window.pageYOffset-n-16;window.scrollTo({top:t,behavior:'smooth'})}
+function cc(b,t){navigator.clipboard.writeText(t).then(function(){b.classList.add('ok');b.innerHTML='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Copied!';setTimeout(function(){b.classList.remove('ok');b.innerHTML='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Click to copy'},2e3)})}
+</script>
+</body>
+</html>
